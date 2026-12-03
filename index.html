@@ -1,102 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cet.CT-Bank</title>
-
-<style>
-
-body{
-    font-family: Arial, sans-serif;
-    margin:0;
-    background:#f4f4f4;
-    color:#222;
-}
-
-header{
-    background:#003049;
-    color:white;
-    padding:40px;
-    text-align:center;
-}
-
-section{
-    max-width:1000px;
-    margin:auto;
-    padding:40px;
-}
-
-.card{
-    background:white;
-    padding:20px;
-    margin:20px 0;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
-}
-
-footer{
-    text-align:center;
-    padding:20px;
-    background:#003049;
-    color:white;
-}
-
-a{
-    color:#005a87;
-}
-
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cet.CT-Skulls: open 3D skeletal renderings derived from Cet.CT-Bank postmortem CT datasets of stranded cetaceans.">
+  <meta name="theme-color" content="#073b50">
+  <title>Cet.CT-Skulls | 3D skeletal models from Cet.CT-Bank</title>
+  <style>
+    :root{--ink:#082f43;--muted:#5e7180;--brand:#0797b5;--brand-dark:#073b50;--paper:#f4f7f9;--card:#fff;--line:#dce5ea;--soft:#e6f5f8;--shadow:0 10px 30px rgba(8,47,67,.08)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+    a{color:inherit} .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;padding:10px;z-index:10}
+    header{background:linear-gradient(135deg,#041e2a 0%,#07556b 62%,#078eaa 100%);color:#fff;padding:72px 0 64px;overflow:hidden;position:relative}
+    header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-110px;top:-210px;box-shadow:0 0 0 70px rgba(255,255,255,.035),0 0 0 150px rgba(255,255,255,.025)}
+    .eyebrow{font-size:.77rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#9be2ed}.hero{max-width:760px;position:relative;z-index:1}.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1;margin:.25rem 0 1rem;letter-spacing:-.05em}.hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:700px;color:#d9f0f4;margin:0 0 28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:11px 17px;border-radius:8px;font-weight:750;border:1px solid rgba(255,255,255,.58)}.btn.primary{background:#fff;color:var(--brand-dark);border-color:#fff}.btn:hover{transform:translateY(-1px)}
+    nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:58px}.brand{font-weight:850;text-decoration:none}.navlinks{display:flex;gap:18px}.navlinks a{text-decoration:none;font-size:.92rem;font-weight:650;color:#385463}
+    main{padding:58px 0 70px} section+section{margin-top:64px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.section-head h2{margin:0;font-size:clamp(1.65rem,4vw,2.25rem);letter-spacing:-.025em}.section-head p{margin:0;max-width:620px;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-30px;position:relative;z-index:2}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}.stat strong{display:block;font-size:1.75rem;line-height:1.2}.stat span{color:var(--muted);font-size:.9rem}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.visual{min-height:170px;background:radial-gradient(circle at 70% 30%,#d1f1f5,transparent 28%),linear-gradient(145deg,#eef8fa,#dceef2);display:grid;place-items:center;position:relative}.visual:before{content:"3D";font-size:4.7rem;font-weight:900;letter-spacing:-.08em;color:rgba(7,85,107,.14)}.badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--brand-dark);border:1px solid var(--line);padding:4px 9px;border-radius:999px;font-size:.74rem;font-weight:800}.card-body{padding:22px;display:flex;flex:1;flex-direction:column}.card h3{margin:0 0 8px;font-size:1.25rem}.media-id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);font-size:.9rem}.card p{color:var(--muted);margin:10px 0 18px}.card a{margin-top:auto;color:var(--brand-dark);font-weight:800;text-decoration:none}.card a:hover{text-decoration:underline}
+    .provenance{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.step{padding:26px}.step+.step{border-left:1px solid var(--line)}.step small{color:var(--brand);font-weight:850;text-transform:uppercase;letter-spacing:.1em}.step h3{margin:7px 0}.step p{color:var(--muted);margin:0}
+    .notice{background:var(--soft);border-left:5px solid var(--brand);padding:20px 22px;border-radius:8px}.notice p{margin:0;color:#315564}
+    footer{background:#061f2b;color:#cce0e6;padding:36px 0}.foot{display:flex;justify-content:space-between;gap:24px;align-items:center}.foot p{margin:0}.foot a{color:#fff}
+    @media(max-width:760px){header{padding:56px 0}.navlinks{display:none}.stats,.grid,.provenance{grid-template-columns:1fr}.stats{margin-top:20px}.step+.step{border-left:0;border-top:1px solid var(--line)}.section-head,.foot{align-items:flex-start;flex-direction:column}}
+  </style>
 </head>
-
 <body>
-
-<header>
-    <h1>Cet.CT-Bank</h1>
-    <p>Open Postmortem CT Repository for Cetacean Research</p>
-</header>
-
-<section>
-
-<div class="card">
-<h2>About</h2>
-
-<p>
-Cet.CT-Bank is an open repository of postmortem computed tomography
-(PMCT) scans from stranded cetaceans.
-</p>
-
-</div>
-
-<div class="card">
-<h2>Resources</h2>
-
-<ul>
-<li>Cet.CT-Bank (PMCT datasets)</li>
-<li>Cet.CT-Skull (3D skull models)</li>
-<li>Cet.CT-Seg (segmentation benchmarks)</li>
-<li>CetBlubberSeg (segmentation software)</li>
-</ul>
-
-</div>
-
-<div class="card">
-<h2>Current Collection</h2>
-
-<ul>
-<li>8 PMCT scans</li>
-<li>8 skull reconstructions</li>
-<li>Growing segmentation repository</li>
-</ul>
-
-</div>
-
-</section>
-
-<footer>
-© Cet.CT-Bank
-</footer>
-
+  <a class="skip" href="#models">Skip to models</a>
+  <header>
+    <div class="wrap hero">
+      <div class="eyebrow">A derivative resource of Cet.CT-Bank</div>
+      <h1>Cet.CT-Skulls</h1>
+      <p>Open 3D skeletal renderings generated from postmortem computed tomography datasets of stranded cetaceans.</p>
+      <div class="actions">
+        <a class="btn primary" href="#models">Explore published models</a>
+        <a class="btn" href="https://suarez-santanacm.github.io/CET.CT-Bank/">Visit Cet.CT-Bank</a>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Primary navigation"><div class="wrap nav"><a class="brand" href="#">Cet.CT-Skulls</a><div class="navlinks"><a href="#models">Models</a><a href="#provenance">Provenance</a><a href="#reuse">Citation &amp; reuse</a><a href="https://github.com/Suarez-SantanaCM/Cet.CT-Skulls">GitHub</a></div></div></nav>
+  <div class="wrap stats" aria-label="Collection summary">
+    <div class="stat"><strong>4</strong><span>published 3D renderings</span></div>
+    <div class="stat"><strong>PMCT</strong><span>source imaging modality</span></div>
+    <div class="stat"><strong>Open</strong><span>scientific discovery infrastructure</span></div>
+  </div>
+  <main class="wrap">
+    <section id="models">
+      <div class="section-head"><div><div class="eyebrow" style="color:var(--brand)">Current collection</div><h2>Published skeletal renderings</h2></div><p>Each card links to its authoritative MorphoSource record, where the interactive preview, complete metadata, access conditions, and available files are maintained.</p></div>
+      <div class="grid">
+        <article class="card"><div class="visual"><span class="badge">MorphoSource</span></div><div class="card-body"><h3>Cet.CT-Skulls 01</h3><div class="media-id">Media 000932796</div><p>CT-derived 3D skeletal rendering from the Cet.CT-Bank collection.</p><a href="https://www.morphosource.org/concern/media/000932796?locale=en">Open interactive record →</a></div></article>
+        <article class="card"><div class="visual"><span class="badge">MorphoSource</span></div><div class="card-body"><h3>Cet.CT-Skulls 02</h3><div class="media-id">Media 000932790</div><p>CT-derived 3D skeletal rendering from the Cet.CT-Bank collection.</p><a href="https://www.morphosource.org/concern/media/000932790?locale=en">Open interactive record →</a></div></article>
+        <article class="card"><div class="visual"><span class="badge">MorphoSource</span></div><div class="card-body"><h3>Cet.CT-Skulls 03</h3><div class="media-id">Media 000932666</div><p>CT-derived 3D skeletal rendering from the Cet.CT-Bank collection.</p><a href="https://www.morphosource.org/concern/media/000932666?locale=en">Open interactive record →</a></div></article>
+        <article class="card"><div class="visual"><span class="badge">MorphoSource</span></div><div class="card-body"><h3>Cet.CT-Skulls 04</h3><div class="media-id">Media 000932801</div><p>CT-derived 3D skeletal rendering from the Cet.CT-Bank collection.</p><a href="https://www.morphosource.org/concern/media/000932801?locale=en">Open interactive record →</a></div></article>
+      </div>
+    </section>
+    <section id="provenance">
+      <div class="section-head"><div><div class="eyebrow" style="color:var(--brand)">Traceable by design</div><h2>From source data to reusable model</h2></div><p>The infrastructure separates source imaging, derivative discovery, and long-term 3D media preservation while retaining a clear provenance chain.</p></div>
+      <div class="provenance"><div class="step"><small>01 · Source</small><h3>Cet.CT-Bank</h3><p>PMCT datasets and scientific context for stranded cetacean cases.</p></div><div class="step"><small>02 · Derivative</small><h3>Cet.CT-Skulls</h3><p>A focused catalogue for selected CT-derived skeletal models.</p></div><div class="step"><small>03 · Preservation</small><h3>MorphoSource</h3><p>Authoritative media pages, interactive previews, metadata, files, and reuse terms.</p></div></div>
+    </section>
+    <section id="reuse">
+      <div class="section-head"><div><div class="eyebrow" style="color:var(--brand)">Responsible reuse</div><h2>Citation and access</h2></div></div>
+      <div class="notice"><p>For any model used in research, teaching, or dissemination, cite the corresponding MorphoSource media record and follow the licence and attribution requirements shown there. Cite Cet.CT-Bank as well when the underlying PMCT data or the wider infrastructure contributes to the work. Access and reuse conditions may vary between records.</p></div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><p><strong>Cet.CT-Skulls</strong><br>A Cet.CT-Bank open-science resource.</p><p><a href="https://github.com/Suarez-SantanaCM/Cet.CT-Skulls">Repository</a> · <a href="https://suarez-santanacm.github.io/CET.CT-Bank/">Cet.CT-Bank</a></p></div></footer>
 </body>
 </html>
